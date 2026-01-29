@@ -1,0 +1,34 @@
+server:
+  http_listen_port: 9080
+  grpc_listen_port: 0
+
+positions:
+  filename: /tmp/positions.yaml
+
+clients:
+  - url: http://loki:3100/loki/api/v1/push
+
+scrape_configs:
+  - job_name: spring-boot
+    static_configs:
+      - targets:
+          - localhost
+        labels:
+          job: spring-boot
+          __path__: /app-logs/**/**/*.log
+# docker-compose up -d
+#zepkins docker pull openzipkin/zipkin
+# Using default tag: latest
+# latest: Pulling from openzipkin/zipkin
+# Digest: sha256:bb570eb45c2994eaf32da783cc098b3d51d1095b73ec92919863d73d0a9eaafb
+# Status: Image is up to date for openzipkin/zipkin:latest
+# docker.io/openzipkin/zipkin:latest
+
+# C:\Users\mps>docker ps
+# CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+# C:\Users\mps>docker run -d ^
+# More?   -p 9411:9411 ^
+# More?   --name zipkin ^
+# More?   openzipkin/zipkin
+# e6f9a534e24c725ec4fccebbdd53de693e610fdf59655c43f0d9d32bb7a8a401
